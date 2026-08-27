@@ -1,0 +1,308 @@
+---
+import { site } from '../data/site';
+import { menu, defaultCategory, categorySlug } from '../data/menu';
+
+/** Stagger cap from the handoff: `min(index * 35, 420)ms`. */
+const riseDelay = (index: number) => `${Math.min(index * 35, 420)}ms`;
+---
+
+<section class="menu gb-anchor" id="menu" aria-labelledby="menu-heading">
+  <div class="box">
+    <div class="bar">
+      <h2 class="bar-title" id="menu-heading">Menu</h2>
+      <p class="bar-meta">{site.address.street} · {site.phone.display}</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Menu categories" data-gb-tablist>
+      {menu.categories.map((category) => {
+        const slug = categorySlug(category.name);
+        const isDefault = category.name === defaultCategory;
+        return (
+          <button
+            class="tab"
+            type="button"
+            role="tab"
+            id={`tab-${slug}`}
+            aria-controls={`panel-${slug}`}
+            aria-selected={isDefault}
+            tabindex={isDefault ? 0 : -1}
+          >
+            {category.name}
+          </button>
+        );
+      })}
+    </div>
+
+    {menu.categories.map((category) => {
+      const slug = categorySlug(category.name);
+      const isDefault = category.name === defaultCategory;
+      return (
+        <div
+          class="items"
+          role="tabpanel"
+          id={`panel-${slug}`}
+          aria-labelledby={`tab-${slug}`}
+          tabindex="0"
+          hidden={!isDefault}
+        >
+          {/* Only surfaced by the <noscript> stylesheet below, where the tab
+              bar is gone and every panel is shown at once. */}
+          <p class="panel-label">{category.name}</p>
+
+          {category.items.map((item, index) => (
+            <article class="row" style={`--rise-delay: ${riseDelay(index)}`}>
+              <div class="row-head">
+                <h3 class="name">{item.name}</h3>
+                <span class="leader" aria-hidden="true"></span>
+                <p class="price">{item.price}</p>
+                <button
+                  class="add"
+                  type="button"
+                  data-gb-add={item.name}
+                  aria-label={`Add ${item.name} to cart`}
+                  title={`Add ${item.name} to cart`}
+                >
+                  <span aria-hidden="true">+</span>
+                </button>
+              </div>
+              {item.description && <p class="description">{item.description}</p>}
+            </article>
+          ))}
+        </div>
+      );
+    })}
+  </div>
+
+  <noscript
+    set:html={`<style>
+      #menu [role="tablist"] { display: none; }
+      #menu [role="tabpanel"][hidden] { display: grid; }
+      #menu [role="tabpanel"] .panel-label {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 0 6px;
+        clip: auto;
+        clip-path: none;
+        grid-column: 1 / -1;
+        font-family: var(--gb-font-display);
+        font-size: 22px;
+        text-transform: uppercase;
+      }
+    </style>`}
+  />
+</section>
+
+<style>
+  .menu {
+    max-width: var(--gb-container);
+    margin: var(--gb-section-gap) auto 0;
+    padding: 0 var(--gb-gutter);
+  }
+
+  .box {
+    border: 4px solid var(--gb-ink);
+    background: var(--gb-paper);
+  }
+
+  .bar {
+    background: var(--gb-ink);
+    color: var(--gb-bone);
+    padding: 26px 30px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .bar-title {
+    margin: 0;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 38px;
+    text-transform: uppercase;
+  }
+
+  .bar-meta {
+    margin: 0;
+    font-family: var(--gb-font-mono);
+    font-size: 15px;
+    color: var(--gb-warm-gray-light);
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border-bottom: 3px solid var(--gb-ink);
+  }
+
+  .tab {
+    font-family: var(--gb-font-display);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 14px 20px;
+    border: 0;
+    border-right: 3px solid var(--gb-ink);
+    background: var(--gb-paper);
+    color: var(--gb-ink);
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease;
+  }
+
+  .tab[aria-selected='true'] {
+    background: var(--gb-red);
+    color: var(--gb-bone);
+  }
+
+  .tab:hover:not([aria-selected='true']) {
+    background: var(--gb-orange);
+  }
+
+  .items {
+    padding: 30px 30px 36px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 52px;
+  }
+
+  /* Author-level `display: grid` outranks the UA sheet's `[hidden]` rule, so
+     the hidden panels need this to actually stay hidden. */
+  .items[hidden] {
+    display: none;
+  }
+
+  /* Visually hidden by default; the <noscript> stylesheet promotes it. */
+  .panel-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Focus lands on the panel when tabbing out of the tablist; it is a scroll
+     container conceptually, so it needs a ring but not a permanent outline. */
+  .items:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .row {
+    padding: 16px 0;
+    border-bottom: 1px dashed var(--gb-rule);
+    /* Restarts every time the panel leaves `display: none` — i.e. on tab change. */
+    animation: gbrise 380ms ease-out both;
+    animation-delay: var(--rise-delay);
+  }
+
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+
+  .leader {
+    flex: 1;
+    border-bottom: 2px dotted var(--gb-leader);
+    /* Sits on the type baseline rather than the flex baseline. */
+    transform: translateY(-4px);
+    min-width: 12px;
+  }
+
+  .price {
+    margin: 0;
+    font-family: var(--gb-font-mono);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--gb-red);
+    white-space: nowrap;
+  }
+
+  .add {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    background: var(--gb-bone);
+    color: var(--gb-ink);
+    border: 2px solid var(--gb-ink);
+    font-family: var(--gb-font-display);
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 140ms ease, background 140ms ease;
+  }
+
+  .add:hover {
+    background: var(--gb-orange);
+    transform: rotate(90deg) scale(1.12);
+  }
+
+  .add:active {
+    transform: scale(0.88);
+  }
+
+  .description {
+    margin: 7px 0 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--gb-slate-60);
+    max-width: 50ch;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 900px) {
+    .items {
+      grid-template-columns: 1fr;
+      padding: 22px 22px 28px;
+    }
+
+    .bar {
+      padding: 22px;
+    }
+
+    .bar-title {
+      font-size: 32px;
+    }
+
+    /* Tabs become a single horizontally scrollable row. */
+    .tabs {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 560px) {
+    /* The leader is a desktop typographic flourish; at this width the ~60px it
+       occupies is better spent on the item name, which otherwise wraps to
+       three lines. */
+    .leader {
+      display: none;
+    }
+  }
+</style>

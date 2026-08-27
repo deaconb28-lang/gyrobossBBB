@@ -1,0 +1,40 @@
+/*
+ * Gyro Boss design tokens.
+ * Every value here is taken verbatim from the design handoff (README.md
+ * "Design Tokens"). Change values here, never in component files.
+ */
+
+:root {
+  /* ---- Color ---- */
+  --gb-ink: #151311;         /* text, all borders, header/footer background */
+  --gb-bone: #f4efe4;        /* page background, text on dark */
+  --gb-paper: #fffbf2;       /* card / panel background */
+  --gb-red: #c8102e;         /* accent headline, prices, active tab, tape */
+  --gb-orange: #e2571e;      /* CTA background, link/nav hover */
+  --gb-ink-80: #2c2823;      /* footer divider */
+  --gb-slate-70: #4a443c;    /* secondary body text, header button border */
+  --gb-slate-60: #5b5449;    /* menu item description */
+  --gb-slate-50: #7a7263;    /* eyebrow, sublines, day labels */
+  --gb-warm-gray: #8a8275;   /* footer legal text */
+  --gb-warm-gray-light: #b9b0a0; /* footer subtitle, menu bar meta */
+  --gb-leader: #c3b9a6;      /* menu price dotted leader */
+  --gb-rule: #cfc6b4;        /* menu row dashed divider */
+
+  /* ---- Hard offset shadows (no blur) ---- */
+  --gb-shadow-frame: 10px 10px 0 rgba(21, 19, 17, 0.18);
+  --gb-shadow-card: 10px 10px 0 rgba(21, 19, 17, 0.16);
+  --gb-shadow-seal: 5px 5px 0 rgba(21, 19, 17, 0.2);
+  --gb-shadow-fab: 6px 6px 0 rgba(21, 19, 17, 0.28);
+  --gb-shadow-fab-hover: 9px 9px 0 rgba(21, 19, 17, 0.3);
+
+  /* ---- Type ---- */
+  --gb-font-display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+  --gb-font-body: 'Cabin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gb-font-mono: 'Courier Prime', ui-monospace, 'Courier New', monospace;
+
+  /* ---- Layout ---- */
+  --gb-container: 1200px;
+  --gb-gutter: 26px;
+  --gb-section-gap: 72px;
+  --gb-header-offset: 80px; /* scroll-margin so anchors clear the sticky header */
+}

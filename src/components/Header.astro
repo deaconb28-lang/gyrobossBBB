@@ -1,0 +1,271 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import CartBadge from './CartBadge.astro';
+import logo from '../assets/images/logo.avif';
+---
+
+<header class="header">
+  <div class="inner">
+    <a class="lockup" href="#top">
+      <Image
+        class="logo"
+        src={logo}
+        alt=""
+        width={132}
+        densities={[1]}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <span class="wordmark">Gyro Boss</span>
+    </a>
+
+    {/* `.actions` groups the right-hand cluster on desktop; on mobile it becomes
+        `display: contents` so its children can be placed on the header grid. */}
+    <div class="actions">
+      <nav class="nav" aria-label="Primary">
+        {site.nav.map((item) => (
+          <a class="nav-link" href={item.href}>{item.label}</a>
+        ))}
+      </nav>
+
+      <a class="phone" href={site.phone.href}>{site.phone.display}</a>
+
+      <a class="order" href={site.orderUrl} target="_blank" rel="noopener">
+        Order Online
+        <CartBadge size={21} />
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--gb-ink);
+    color: var(--gb-bone);
+  }
+
+  .inner {
+    max-width: var(--gb-container);
+    margin-inline: auto;
+    padding: 10px var(--gb-gutter);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .logo {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    background: var(--gb-bone);
+    border-radius: 50%;
+    padding: 4px;
+  }
+
+  .wordmark {
+    font-family: var(--gb-font-display);
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--gb-bone);
+  }
+
+  .actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    white-space: nowrap;
+  }
+
+  .nav-link {
+    font-family: var(--gb-font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gb-bone);
+  }
+
+  .nav-link:hover {
+    color: var(--gb-orange);
+  }
+
+  .phone {
+    font-family: var(--gb-font-display);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    color: var(--gb-bone);
+    border: 2px solid var(--gb-slate-70);
+    padding: 9px 12px;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+
+  .phone:hover {
+    color: var(--gb-orange);
+    border-color: var(--gb-orange);
+  }
+
+  .order {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--gb-orange);
+    color: var(--gb-ink);
+    padding: 11px 18px;
+    font-family: var(--gb-font-display);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 160ms ease;
+  }
+
+  .order:hover {
+    background: var(--gb-bone);
+    color: var(--gb-ink);
+  }
+
+  /* --- Responsive ---
+     The prototype is desktop-only. The handoff asks for a two-row layout that
+     keeps both the phone and the Order Online buttons visible and shrinks the
+     logo to ~44px. A 2x2 grid is used rather than flex wrapping so the rows are
+     deterministic at every width instead of depending on measured content. */
+
+  @media (max-width: 900px) {
+    .inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px 14px;
+      padding-block: 12px;
+    }
+
+    .actions {
+      display: contents;
+    }
+
+    .lockup {
+      grid-area: 1 / 1;
+    }
+
+    .order {
+      grid-area: 1 / 2;
+      justify-self: end;
+    }
+
+    .nav {
+      grid-area: 2 / 1;
+    }
+
+    .phone {
+      grid-area: 2 / 2;
+      justify-self: end;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+    }
+
+    .wordmark {
+      font-size: 18px;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .inner {
+      padding-inline: 16px;
+    }
+
+    /* The logo carries the brand here and the h1 sits directly below; the
+       wordmark stays in the accessibility tree as the link's name. */
+    .wordmark {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+    }
+
+    .nav {
+      gap: 14px;
+    }
+
+    .nav-link {
+      font-size: 13px;
+    }
+
+    .phone {
+      font-size: 11px;
+      padding: 8px 10px;
+    }
+
+    .order {
+      font-size: 11px;
+      padding: 9px 12px;
+      gap: 8px;
+    }
+  }
+
+  /* Smallest phones: the nav + phone row is the binding constraint, so both
+     step down again. Verified to fit without horizontal scroll at 320px. */
+  @media (max-width: 430px) {
+    .logo {
+      width: 40px;
+      height: 40px;
+    }
+
+    .inner {
+      gap: 10px;
+    }
+
+    .nav {
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+    }
+
+    .phone {
+      font-size: 10px;
+      letter-spacing: 0.02em;
+      padding: 7px 8px;
+    }
+
+    .order {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      padding: 8px 10px;
+      gap: 6px;
+    }
+  }
+
+</style>

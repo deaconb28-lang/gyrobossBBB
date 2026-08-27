@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import logo from '../assets/images/logo.avif';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="top">
+    <div class="lockup">
+      <Image class="logo" src={logo} alt="" width={168} densities={[1]} loading="lazy" />
+      <div>
+        <p class="name">Gyro Boss</p>
+        <p class="tagline">{site.tagline}</p>
+      </div>
+    </div>
+
+    <nav class="links" aria-label="Footer">
+      {site.nav.map((item) => (
+        <a class="link" href={item.href}>{item.label}</a>
+      ))}
+      <a class="link order" href={site.orderUrl} target="_blank" rel="noopener">Order Online</a>
+    </nav>
+  </div>
+
+  <div class="legal-bar">
+    <p class="legal">© {year} {site.name} · {site.address.oneLine}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--gb-section-gap);
+    background: var(--gb-ink);
+    color: var(--gb-bone);
+  }
+
+  .top {
+    max-width: var(--gb-container);
+    margin-inline: auto;
+    padding: 44px var(--gb-gutter);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    background: var(--gb-bone);
+    border-radius: 50%;
+    padding: 4px;
+  }
+
+  .name {
+    margin: 0;
+    font-family: var(--gb-font-display);
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+
+  .tagline {
+    margin: 4px 0 0;
+    font-family: var(--gb-font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gb-warm-gray-light);
+  }
+
+  .links {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .link {
+    font-family: var(--gb-font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--gb-bone);
+  }
+
+  .link:hover {
+    color: var(--gb-orange);
+  }
+
+  .order {
+    color: var(--gb-orange);
+  }
+
+  .order:hover {
+    color: var(--gb-bone);
+  }
+
+  .legal-bar {
+    border-top: 1px solid var(--gb-ink-80);
+  }
+
+  .legal {
+    max-width: var(--gb-container);
+    margin-inline: auto;
+    padding: 16px var(--gb-gutter);
+    font-family: var(--gb-font-mono);
+    font-size: 13px;
+    color: var(--gb-warm-gray);
+  }
+
+  @media (max-width: 620px) {
+    .top {
+      padding-block: 32px;
+    }
+
+    .logo {
+      width: 64px;
+      height: 64px;
+    }
+
+    .links {
+      gap: 16px;
+    }
+  }
+</style>

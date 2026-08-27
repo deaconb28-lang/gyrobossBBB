@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import { favorites } from '../data/favorites';
+---
+
+<section class="favorites gb-section" aria-labelledby="favorites-heading">
+  <div class="gb-container inner">
+    <h2 class="heading" id="favorites-heading">The House Favorites</h2>
+    <p class="subline">Make any sandwich a combo — fries, salad, soup or rice — for 3.99</p>
+
+    <div class="cards">
+      {favorites.map((item) => (
+        <article class="card">
+          <Image class="photo" src={item.image} alt={item.alt} />
+          <div class="body">
+            <div class="title-row">
+              <h3 class="title">{item.title}</h3>
+              <p class="price">{item.price}</p>
+            </div>
+            <p class="description">{item.description}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .favorites {
+    padding-inline: 0;
+  }
+
+  .inner {
+    padding-bottom: 0;
+  }
+
+  .heading {
+    margin: 0 0 6px;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 44px;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .subline {
+    margin: 0 0 32px;
+    font-family: var(--gb-font-mono);
+    font-size: 15px;
+    color: var(--gb-slate-50);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .card {
+    border: 3px solid var(--gb-ink);
+    background: var(--gb-paper);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--gb-shadow-card);
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-bottom: 3px solid var(--gb-ink);
+  }
+
+  .body {
+    padding: 20px 22px 24px;
+  }
+
+  .title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+
+  .title {
+    margin: 0;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 19px;
+    text-transform: uppercase;
+  }
+
+  .price {
+    margin: 0;
+    font-family: var(--gb-font-mono);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--gb-red);
+  }
+
+  .description {
+    margin: 10px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--gb-slate-70);
+  }
+
+  @media (max-width: 900px) {
+    .cards {
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    .heading {
+      font-size: 34px;
+    }
+  }
+</style>

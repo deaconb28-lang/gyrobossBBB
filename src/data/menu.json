@@ -1,0 +1,258 @@
+{
+  "categories": [
+    {
+      "name": "Sandwiches",
+      "items": [
+        {
+          "name": "Gyro Sandwich",
+          "price": "9.99",
+          "description": "Traditional lamb & beef or chicken gyro. Served with tomatoes, lettuce, cucumbers and tzatziki sauce. Wrapped in warm pita bread."
+        },
+        {
+          "name": "Chicken Shawarma Sandwich",
+          "price": "9.99",
+          "description": "Chicken marinated with spices. Served with tahini garlic sauce, hummus, tomatoes, cucumbers and lettuce. Wrapped in warm pita bread."
+        },
+        {
+          "name": "Arabic Shawarma Sandwich",
+          "price": "11.99",
+          "description": "Marinated grilled chicken breast or lamb and beef. Served with tahini garlic sauce, grilled onions, tomatoes, lettuce and pickles. Wrapped in 12\" toasted tortilla."
+        },
+        {
+          "name": "Kufta Sandwich",
+          "price": "11.99",
+          "description": "Minced beef marinated with spices. Served with tahini sauce, hummus, grilled onions, tomatoes, cucumbers and lettuce. Wrapped in warm pita bread."
+        },
+        {
+          "name": "Lamb & Beef or Chicken Kabab Sandwich",
+          "price": "11.99",
+          "description": "Minced lamb and beef or chicken marinated with spices. Served with tahini sauce, hummus, grilled onions, tomatoes, cucumbers and lettuce. Wrapped in a warm pita bread."
+        }
+      ]
+    },
+    {
+      "name": "Vegan Sandwiches",
+      "items": [
+        {
+          "name": "Falafel Sandwich",
+          "price": "9.99",
+          "description": "Fried falafel. Served with tahini sauce, hummus, tomatoes, cucumbers, lettuce and pickles. Wrapped in warm pita bread."
+        },
+        {
+          "name": "Cauliflower Sandwich",
+          "price": "9.99",
+          "description": "Fried cauliflower. Served with tahini sauce, hummus, tomatoes, cucumbers, lettuce and pickles. Wrapped in warm pita bread."
+        },
+        {
+          "name": "Hummus or Baba Ghanouj Sandwich",
+          "price": "8.99",
+          "description": "Your choice of either hummus or baba ghanouj. Served with tomatoes, cucumbers and lettuce. Wrapped in warm pita bread."
+        },
+        {
+          "name": "Mixed Vegetable Sandwich",
+          "price": "10.99",
+          "description": "Falafel and fried cauliflower. Served with tahini sauce, hummus, tomatoes, cucumbers, lettuce and pickles. Wrapped in warm pita bread."
+        }
+      ]
+    },
+    {
+      "name": "Salads",
+      "items": [
+        {
+          "name": "Greek Salad",
+          "price": "10.99",
+          "description": "Romaine lettuce, tomatoes, cucumbers, feta cheese and olives with Greek vinaigrette."
+        },
+        {
+          "name": "Falafel Salad",
+          "price": "13.99",
+          "description": "Falafel served over Greek salad with tahini sauce and hummus."
+        },
+        {
+          "name": "Gyro Salad",
+          "price": "14.99",
+          "description": "Traditional lamb and beef or chicken gyro. Grilled with onions and served over Greek salad with garlic and tzatziki sauce on top."
+        },
+        {
+          "name": "Kufta Salad",
+          "price": "15.99",
+          "description": "Minced beef marinated with spices. Served over Greek salad with tahini sauce and hummus on top."
+        },
+        {
+          "name": "Kabab Salad",
+          "price": "16.99",
+          "description": "Minced lamb and beef or chicken kebab marinated in spices. Served over Greek salad with hummus, tahini and garlic sauce on top."
+        }
+      ]
+    },
+    {
+      "name": "Plates",
+      "items": [
+        {
+          "name": "Hummus Plate",
+          "price": "14.99",
+          "description": "Hummus topped with your choice of lamb and beef gyro or chicken shawarma or falafel. Served with cucumbers, tomatoes and warm pita bread."
+        },
+        {
+          "name": "Gyro Plate",
+          "price": "16.99",
+          "description": "Traditional lamb and beef gyro or chicken gyro grilled with onions and served over basmati rice with garlic sauce on top. With warm pita bread, tzatziki sauce and Greek salad."
+        },
+        {
+          "name": "Lamb & Beef or Chicken Shawarma Plate",
+          "price": "16.99",
+          "description": "Lamb and beef or chicken marinated with spices. Grilled with onions and served over basmati rice with garlic sauce on top. With warm pita bread and Greek salad."
+        },
+        {
+          "name": "Kufta Plate",
+          "price": "16.99",
+          "description": "Minced beef marinated with spices. Grilled with onions and served over basmati rice with tahini sauce on top. With warm pita bread, Greek salad and hummus."
+        },
+        {
+          "name": "Kabab Plate",
+          "price": "18.99",
+          "description": "Minced lamb and beef or chicken kebab marinated in spices. Grilled with onions and served over basmati rice with tahini garlic sauce on top. With warm pita bread, Greek salad and hummus."
+        },
+        {
+          "name": "Falafel Plate",
+          "price": "16.99",
+          "description": "Falafels over basmati rice with tahini sauce on top. Served with hummus, warm pita bread and salad."
+        },
+        {
+          "name": "Mixed Vegetable Plate",
+          "price": "16.99",
+          "description": "Falafels over salad with tahini sauce on top. Served with hummus, baba ghanouj and warm pita bread."
+        }
+      ]
+    },
+    {
+      "name": "Sides",
+      "items": [
+        {
+          "name": "Lentil Soup",
+          "price": "5.99"
+        },
+        {
+          "name": "Basmati Rice",
+          "price": "5.99"
+        },
+        {
+          "name": "Crispy French Fries",
+          "price": "5.99"
+        },
+        {
+          "name": "Sweet Potato Fries",
+          "price": "6.99"
+        },
+        {
+          "name": "Side Cauliflower",
+          "price": "7.99"
+        },
+        {
+          "name": "Side Tzatziki",
+          "price": "6.99"
+        },
+        {
+          "name": "Side of Meat",
+          "price": "6.99"
+        },
+        {
+          "name": "Side of Garlic Sauce",
+          "price": "6.99"
+        },
+        {
+          "name": "Side of Hot Sauce",
+          "price": "7.99"
+        },
+        {
+          "name": "Greek Fries",
+          "price": "7.99",
+          "description": "French fries topped with mixed spices, garlic sauce and feta cheese."
+        },
+        {
+          "name": "Small Greek Salad",
+          "price": "5.99",
+          "description": "Romaine lettuce, tomatoes, cucumbers, feta cheese and olives with Greek vinaigrette."
+        },
+        {
+          "name": "Dolma, 5 pieces",
+          "price": "6.99",
+          "description": "Grape leaves stuffed with rice and spices."
+        },
+        {
+          "name": "Falafel, 6 pieces",
+          "price": "6.99",
+          "description": "Mixture of garbanzo beans, parsley, cilantro, onions, garlic and spices made into balls and deep fried. Served with tahini on the side."
+        },
+        {
+          "name": "Hummus",
+          "price": "7.99",
+          "description": "Pureed garbanzo beans, lemon juice and tahini sauce. Served with warm pita bread."
+        },
+        {
+          "name": "Baba Ghanouj",
+          "price": "7.99",
+          "description": "Pureed roasted eggplant, garlic, cilantro and tahini sauce. Served with warm pita bread."
+        },
+        {
+          "name": "Special Gyro Fries",
+          "price": "12.99",
+          "description": "Your choice of lamb & beef or chicken served over Greek fries."
+        },
+        {
+          "name": "Side Chicken Kabob",
+          "price": "12.99"
+        }
+      ]
+    },
+    {
+      "name": "Kids",
+      "items": [
+        {
+          "name": "House Quesadilla",
+          "price": "8.99",
+          "description": "Melted shredded cheese folded inside a warm pita bread with your choice of gyro or chicken."
+        },
+        {
+          "name": "Kids Plate",
+          "price": "9.99",
+          "description": "Small plate of fries, tzatziki sauce and your choice of gyro or chicken. With apple juice."
+        }
+      ]
+    },
+    {
+      "name": "Drinks & Dessert",
+      "items": [
+        {
+          "name": "Bottle Water",
+          "price": "1.99"
+        },
+        {
+          "name": "Can of Soda",
+          "price": "1.99"
+        },
+        {
+          "name": "San Pellegrino",
+          "price": "2.25"
+        },
+        {
+          "name": "Bottled Drink",
+          "price": "2.99"
+        },
+        {
+          "name": "Yogurt Drink",
+          "price": "3.99",
+          "description": "Plain or mango."
+        },
+        {
+          "name": "Nut Roll",
+          "price": "3.99"
+        },
+        {
+          "name": "Baklava",
+          "price": "3.99"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+---
+import { site } from '../data/site';
+import CartBadge from './CartBadge.astro';
+---
+
+{/*
+  Three nested elements on purpose. The handoff notes that the reveal, the idle
+  "dance" and the hover lift all animate `transform` and would otherwise fight:
+  the wrapper owns the reveal, the middle element owns the dance, the anchor
+  owns the hover lift.
+*/}
+<div class="fab" data-gb-fab="hidden" inert>
+  <div class="dance">
+    <a class="button" href={site.orderUrl} target="_blank" rel="noopener">
+      Order Online
+      <CartBadge size={24} />
+    </a>
+  </div>
+</div>
+
+<style>
+  .fab {
+    position: fixed;
+    right: var(--gb-gutter);
+    bottom: var(--gb-gutter);
+    z-index: 60;
+    transition: opacity 260ms ease, transform 300ms cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+
+  .fab[data-gb-fab='hidden'] {
+    opacity: 0;
+    transform: translateY(18px);
+    pointer-events: none;
+  }
+
+  .fab[data-gb-fab='shown'] {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .dance {
+    animation: gbdance 14s ease-in-out infinite;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--gb-orange);
+    color: var(--gb-ink);
+    border: 3px solid var(--gb-ink);
+    box-shadow: var(--gb-shadow-fab);
+    padding: 16px 22px;
+    font-family: var(--gb-font-display);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 160ms ease, background 160ms ease, color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .button:hover {
+    background: var(--gb-ink);
+    color: var(--gb-bone);
+    transform: translateY(-3px);
+    box-shadow: var(--gb-shadow-fab-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dance {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fab {
+      right: 16px;
+      bottom: 16px;
+    }
+
+    .button {
+      padding: 14px 18px;
+      font-size: 12px;
+    }
+  }
+</style>

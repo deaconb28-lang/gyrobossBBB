@@ -1,0 +1,194 @@
+---
+import { site } from '../data/site';
+
+const hourBlocks = [
+  { label: 'Business Hours', rows: site.hours.business },
+  { label: 'Carryout Hours', rows: site.hours.carryout },
+];
+---
+
+<section class="visit gb-section gb-anchor" id="visit" aria-labelledby="visit-heading">
+  <div class="gb-container inner">
+    <div class="panels">
+      <div class="panel left">
+        <h2 class="heading" id="visit-heading">Come By</h2>
+
+        <address class="address">
+          {site.address.street}<br />
+          {site.address.locality}, {site.address.region} {site.address.postalCode}
+        </address>
+
+        <div class="contact">
+          <a class="phone" href={site.phone.href}>{site.phone.display}</a>
+          <a class="directions" href={site.address.directionsUrl} target="_blank" rel="noopener">
+            Get directions →
+          </a>
+        </div>
+
+        <div class="social">
+          {site.social.map((item) => (
+            <a class="social-link" href={item.href} target="_blank" rel="noopener">{item.label}</a>
+          ))}
+        </div>
+      </div>
+
+      <div class="panel right">
+        {hourBlocks.map((block, index) => (
+          <>
+            <h3 class:list={['hours-heading', { later: index > 0 }]}>{block.label}</h3>
+            <dl class="hours">
+              {block.rows.map((row) => (
+                <>
+                  <dt class="day">{row.days}</dt>
+                  <dd class="time">{row.time}</dd>
+                </>
+              ))}
+            </dl>
+          </>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    padding-inline: 0;
+  }
+
+  .panels {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 4px solid var(--gb-ink);
+  }
+
+  .panel {
+    padding: 40px 38px;
+  }
+
+  .left {
+    border-right: 4px solid var(--gb-ink);
+  }
+
+  .right {
+    background: var(--gb-paper);
+  }
+
+  .heading {
+    margin: 0 0 22px;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 38px;
+    text-transform: uppercase;
+  }
+
+  .address {
+    margin: 0 0 22px;
+    font-style: normal;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-family: var(--gb-font-mono);
+    font-size: 17px;
+  }
+
+  .phone {
+    color: var(--gb-ink);
+    font-weight: 700;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .phone:hover {
+    color: var(--gb-red);
+  }
+
+  .directions {
+    color: var(--gb-red);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .directions:hover {
+    color: var(--gb-ink);
+  }
+
+  .social {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .social-link {
+    border: 3px solid var(--gb-ink);
+    color: var(--gb-ink);
+    padding: 11px 18px;
+    font-family: var(--gb-font-display);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 160ms ease, color 160ms ease;
+  }
+
+  .social-link:hover {
+    background: var(--gb-ink);
+    color: var(--gb-bone);
+  }
+
+  .hours-heading {
+    margin: 0 0 16px;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 18px;
+    text-transform: uppercase;
+  }
+
+  .hours-heading.later {
+    margin: 30px 0 16px;
+  }
+
+  .hours {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 9px 24px;
+    margin: 0;
+    font-family: var(--gb-font-mono);
+    font-size: 16px;
+  }
+
+  .day {
+    color: var(--gb-slate-50);
+  }
+
+  .time {
+    margin: 0;
+    text-align: right;
+  }
+
+  @media (max-width: 900px) {
+    .panels {
+      grid-template-columns: 1fr;
+    }
+
+    .left {
+      border-right: 0;
+      border-bottom: 4px solid var(--gb-ink);
+    }
+
+    .panel {
+      padding: 30px 24px;
+    }
+
+    .heading {
+      font-size: 32px;
+    }
+  }
+</style>

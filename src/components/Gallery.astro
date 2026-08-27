@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import shawarmaWrap from '../assets/images/shawarma-wrap.png';
+import falafelLg from '../assets/images/falafel-lg.png';
+import chickenSalad from '../assets/images/chicken-salad.png';
+import hummusSm from '../assets/images/hummus-sm.png';
+import baba from '../assets/images/baba.png';
+import grill from '../assets/images/grill.png';
+
+// Row 1 is four single cells; row 2 is two cells spanning two columns each.
+const cells = [
+  { image: shawarmaWrap, alt: 'Shawarma wrap sliced open', span: false },
+  { image: falafelLg, alt: 'Falafel plate with tahini and hummus', span: false },
+  { image: chickenSalad, alt: 'Chicken over Greek salad', span: false },
+  { image: hummusSm, alt: 'Bowl of hummus with olive oil', span: false },
+  { image: baba, alt: 'Baba ghanouj served with warm pita', span: true },
+  { image: grill, alt: 'Meat turning on the vertical grill', span: true },
+];
+---
+
+<section class="gallery gb-section gb-anchor" id="gallery" aria-labelledby="gallery-heading">
+  <div class="gb-container inner">
+    <h2 class="heading" id="gallery-heading">Straight Off the Grill</h2>
+
+    <div class="grid">
+      {cells.map((cell) => (
+        <figure class:list={['cell', { span: cell.span }]}>
+          <Image class="photo" src={cell.image} alt={cell.alt} loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .gallery {
+    padding-inline: 0;
+  }
+
+  .heading {
+    margin: 0 0 26px;
+    font-family: var(--gb-font-display);
+    font-weight: 400;
+    font-size: 44px;
+    text-transform: uppercase;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 200px;
+    gap: 0;
+    border: 4px solid var(--gb-ink);
+  }
+
+  .cell {
+    margin: 0;
+    overflow: hidden;
+    /* Dividers are per-cell borders, not grid gaps. */
+    border-right: 4px solid var(--gb-ink);
+  }
+
+  .cell.span {
+    grid-column: span 2;
+    border-top: 4px solid var(--gb-ink);
+  }
+
+  /* Last cell of each row carries no right border. */
+  .cell:nth-child(4),
+  .cell:last-child {
+    border-right: 0;
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 900px) {
+    .heading {
+      font-size: 34px;
+    }
+
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 170px;
+    }
+
+    /* Reset the desktop border rules, then redraw for a 2-column grid. */
+    .cell,
+    .cell.span,
+    .cell:nth-child(4),
+    .cell:last-child {
+      border-right: 0;
+      border-top: 0;
+    }
+
+    .cell:nth-child(odd) {
+      border-right: 4px solid var(--gb-ink);
+    }
+
+    .cell:nth-child(n + 3) {
+      border-top: 4px solid var(--gb-ink);
+    }
+
+    .cell.span {
+      grid-column: span 1;
+    }
+  }
+</style>

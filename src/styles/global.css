@@ -1,0 +1,152 @@
+@import './tokens.css';
+
+/* Self-hosted fonts (the handoff specifies Google Fonts for the prototype and
+   self-hosting for production). Only the weights the design actually uses. */
+@import '@fontsource/archivo-black/400.css';
+@import '@fontsource/cabin/400.css';
+@import '@fontsource/cabin/500.css';
+@import '@fontsource/cabin/600.css';
+@import '@fontsource/cabin/700.css';
+@import '@fontsource/courier-prime/400.css';
+@import '@fontsource/courier-prime/700.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--gb-bone);
+  color: var(--gb-ink);
+  font-family: var(--gb-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* The tape and the rotated hero frame both overhang; never scroll sideways. */
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: var(--gb-red);
+  transition: color 160ms ease;
+}
+
+a:hover {
+  color: var(--gb-ink);
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--gb-red);
+  color: var(--gb-bone);
+}
+
+/* Visible keyboard focus. The design has no focus treatment; this is the
+   accessibility floor, drawn in brand ink/orange so it reads as intentional. */
+:focus-visible {
+  outline: 3px solid var(--gb-orange);
+  outline-offset: 2px;
+}
+
+/* Centered content column shared by every section except the full-bleed
+   hero photo strip and the tape. */
+.gb-container {
+  max-width: var(--gb-container);
+  margin-inline: auto;
+  padding-inline: var(--gb-gutter);
+}
+
+/* Anchor targets clear the ~86px sticky header. */
+.gb-anchor {
+  scroll-margin-top: var(--gb-header-offset);
+}
+
+.gb-section {
+  padding: var(--gb-section-gap) var(--gb-gutter) 0;
+}
+
+/* Screen-reader-only, used for the cart live region and skip link. */
+.gb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.gb-skip-link {
+  position: absolute;
+  left: var(--gb-gutter);
+  top: -100px;
+  z-index: 100;
+  background: var(--gb-orange);
+  color: var(--gb-ink);
+  border: 3px solid var(--gb-ink);
+  padding: 12px 18px;
+  font-family: var(--gb-font-display);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: top 160ms ease;
+}
+
+.gb-skip-link:focus {
+  top: 12px;
+  color: var(--gb-ink);
+}
+
+/* ---- Motion ---- */
+
+@keyframes gbtape {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes gbrise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gbdance {
+  0%, 92%, 100% { transform: rotate(0deg) translateY(0); }
+  93.5% { transform: rotate(-2.5deg) translateY(-3px); }
+  95%   { transform: rotate(2.5deg) translateY(0); }
+  96.5% { transform: rotate(-1.5deg) translateY(-2px); }
+  98%   { transform: rotate(1deg) translateY(0); }
+}
+
+/* The handoff asks for reduced-motion overrides that kill the marquee, the
+   FAB dance and the menu row stagger. Smooth scrolling goes too. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

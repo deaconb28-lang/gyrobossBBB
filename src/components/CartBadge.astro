@@ -1,0 +1,31 @@
+---
+/**
+ * The dark circular counter that rides inside every "Order Online" button.
+ * Its value is driven at runtime by scripts/cart.ts via `data-gb-cart-count`.
+ */
+interface Props {
+  /** Diameter in px — 21 in the header, 24 on the floating button. */
+  size?: number;
+}
+
+const { size = 21 } = Astro.props;
+---
+
+<span class="badge" data-gb-cart-count style={`--size: ${size}px`} aria-hidden="true">0</span>
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    background: var(--gb-ink);
+    color: var(--gb-bone);
+    font-family: var(--gb-font-body);
+    font-size: 12px;
+    line-height: 1;
+  }
+</style>
